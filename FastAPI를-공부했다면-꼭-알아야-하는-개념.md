@@ -66,8 +66,10 @@ uvicorn main:app --reload
 
 # 5. Pydantic 
 
-## 5.1 Pydantic 이란?  
+## 5.1 Pydantic 이란? 필요한 이유  
 : 데이터 유효성 검사와 직렬화/역직렬화를 위해 FastAPI가 기본으로 사용하고 있는 라이브러리  
+
+
 
 ## 5.2 Pydantic 모델 정의 방법  
 
@@ -84,15 +86,6 @@ class Item(BaseModel):
 - BaseModel 상속
 - 타입 힌트 기반으로 자동 검증 + 문서화  
 
-### Field: 검증 조건 추가  
-```python 
-from pydantic import BaseModel, Field
-
-class Item(BaseModel):
-    name: str = Field(..., min_length=3, max_length=50)
-    price: float = Field(..., gt=0)
-```
-
 ### Nested 모델 (중첩 구조)  
 ```python 
 class User(BaseModel):
@@ -103,7 +96,23 @@ class Post(BaseModel):
     author: User
 ```
 
-### 필드 지정
+### Response 모델 지정  
+```python
+@app.post("/items/", response_model=Item)
+def create_item(item: Item):
+    return item
+```
+
+### Field: 검증 조건 추가  
+```python 
+from pydantic import BaseModel, Field
+
+class Item(BaseModel):
+    name: str = Field(..., min_length=3, max_length=50)
+    price: float = Field(..., gt=0)
+```
+
+### 필수/선택 필드 지정
 ```python
 from pydantic import BaseModel
 
@@ -113,3 +122,5 @@ class Item(BaseModel):
     price: float = Field(..., gt=0) # Field(...)은 필수 필드 
     store: str | None = Field(None, max_length=100)  # Field(None)은 선택 필드 
 ```
+
+
