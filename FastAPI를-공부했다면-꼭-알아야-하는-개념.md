@@ -1,5 +1,5 @@
 FastAPI를 공부했다면 꼭 알아야할 내용들을 정리하려고 한다.  
-자료는 "FastAPI로 배우는 백엔드 프로그래밍 with 클린 아키텍처" 책과 인터넷 검색을 참고했다. 
+자료는 "FastAPI로 배우는 백엔드 프로그래밍 with 클린 아키텍처" 책과 인터넷 검색, gpt4을 참고했다. 
 
 # 1. FastAPI 란?
 파이썬 기반의 오픈소스 웹 프레임워크
@@ -101,4 +101,15 @@ class User(BaseModel):
 class Post(BaseModel):
     title: str
     author: User
+```
+
+### 필드 지정
+```python
+from pydantic import BaseModel
+
+class Item(BaseModel):
+    name: str   # 필수 필드 
+    description: Optional[str]  # 또는 name: str | None 선택 필드
+    price: float = Field(..., gt=0) # Field(...)은 필수 필드 
+    store: str | None = Field(None, max_length=100)  # Field(None)은 선택 필드 
 ```
