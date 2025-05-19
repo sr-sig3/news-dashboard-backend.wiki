@@ -61,7 +61,44 @@ uvicorn main:app --reload
 - ```app```: FastAPI 인스턴스 객체
 - ```--reload```: 코드 변경 시 자동 반영 (개발용)
 
-# 4. Route 지정  
+# 4. CRUD 구현  
 
 
-# 5. Pydantic 모델
+# 5. Pydantic 
+
+## 5.1 Pydantic 이란?  
+: 데이터 유효성 검사와 직렬화/역직렬화를 위해 FastAPI가 기본으로 사용하고 있는 라이브러리  
+
+## 5.2 Pydantic 모델 정의 방법  
+
+### 기본 모델  
+```python 
+from pydantic import BaseModel
+
+class Item(BaseModel):
+    name: str
+    description: str | None = None
+    price: float
+    tax: float | None = None
+```
+- BaseModel 상속
+- 타입 힌트 기반으로 자동 검증 + 문서화  
+
+### Field: 검증 조건 추가  
+```python 
+from pydantic import BaseModel, Field
+
+class Item(BaseModel):
+    name: str = Field(..., min_length=3, max_length=50)
+    price: float = Field(..., gt=0)
+```
+
+### Nested 모델 (중첩 구조)  
+```python 
+class User(BaseModel):
+    username: str
+
+class Post(BaseModel):
+    title: str
+    author: User
+```
