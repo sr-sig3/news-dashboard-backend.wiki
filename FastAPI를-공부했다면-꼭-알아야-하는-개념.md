@@ -51,3 +51,17 @@ Asynchronous Server Gateway Interface
 [웹 브라우저] → [웹 서버 (ex: Uvicorn)] → [ASGI] → [FastAPI 앱]
 ```
 Uvicorn, Hypercorn 같은 ASGI 서버가 FastAPI 같은 ASGI 앱 실행.
+
+## 3.5 FastAPI 실행 명령  
+
+```
+uvicorn main:app --reload
+```
+- ```main```: 파이썬 파일 이름 (```main.py```)
+- ```app```: FastAPI 인스턴스 객체
+- ```--reload```: 코드 변경 시 자동 반영 (개발용)
+
+# 4. Route 지정  
+
+
+# 5. Pydantic 모델
