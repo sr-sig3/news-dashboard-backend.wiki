@@ -12,7 +12,8 @@ FastAPI를 공부했다면 꼭 알아야할 내용들을 정리하려고 한다.
 - 쉽다
   : 사용하고 배우기 쉽도록 설계
 - 표준을 준수한다 
-  : API의 표준인 OpenAPI JSON 스키마를 기반으로 하며 완전히 호환 
+  : API의 표준인 OpenAPI JSON 스키마를 기반으로 하며 완전히 호환   
+
   Fastapi로 api를 작성하면 자동으로 openAPI 명세를 (openapi.json) 생성하고 이를 사용하는 swagger가 시각화, 테스트해볼 수 있는 UI를 제공
 
 ## 2.2 Django, Flask, FastAPI 비교  
