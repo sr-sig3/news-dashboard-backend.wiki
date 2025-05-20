@@ -74,7 +74,7 @@ uvicorn main:app --reload
 - Request 검증 자동화 : JSON -> Python 객체 변환 + 자동 검증
 - Response 직렬화 자동화 : Python 객체 -> JSON
 - 타입 기반 문서 자동화(swagger)
-- 안정성 확
+- 안정성 확보
 
 
 ## 4.2 Pydantic 모델 정의 방법  
