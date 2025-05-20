@@ -61,12 +61,11 @@ uvicorn main:app --reload
 - ```app```: FastAPI 인스턴스 객체
 - ```--reload```: 코드 변경 시 자동 반영 (개발용)
 
-# 4. CRUD 구현  
 
 
-# 5. Pydantic 
+# 4. Pydantic 
 
-## 5.1 Pydantic 이란? 필요한 이유  
+## 4.1 Pydantic 이란? 필요한 이유  
 : 데이터 유효성 검사와 직렬화/역직렬화를 위해 FastAPI가 기본으로 사용하고 있는 라이브러리  
 
 - 정형화된 데이터 구조 정의  
@@ -76,7 +75,7 @@ uvicorn main:app --reload
 - 안정성 확
 
 
-## 5.2 Pydantic 모델 정의 방법  
+## 4.2 Pydantic 모델 정의 방법  
 
 ### 기본 모델  
 ```python 
@@ -128,4 +127,5 @@ class Item(BaseModel):
     store: str | None = Field(None, max_length=100)  # Field(None)은 선택 필드 
 ```
 
+# 5. CRUD 구현  
 
