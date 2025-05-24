@@ -141,7 +141,7 @@ SQL 언어가 아닌 어플리케이션 개발 언어로 데이터베이스에 �
 
 - SQL query  
 ```
-INSERT INTO TABLE(COL1,COL2) VALUES(VAL1, VAL2);
+INSERT INTO user (name, nickname) VALUES ('kim', 'kimm');
 ```
 
 - ORM  
@@ -155,7 +155,8 @@ db.session.add(user)
 
 ## 5.2 SQLAlchemy 사용법
 
-```py
+### 초기 설정  
+```python
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
@@ -174,5 +175,21 @@ Base = declarative_base()
 - create_engine(): DB 연결 함수
 - sessionmaker(): 데이터 저장 및 관리를 위한 세션 생성 
 - declarative_base(): 매핑 선언
-  - 선언형 클래스를 정의하기 위한 기본 클래스 생성 
-  - 기본 클래스는 메타클래스를 얻는데 적합한 Table 객체 생성하고 클래스 내에 선언된 정보와 하위 클래스로부터 제공된 정보를 기반으로 적절한 매퍼 생성        
+  - ORM 클래스 정의를 위한 기반 클래스 생성 -> ORM 모델 정의의 시작점으로 필수적으로 한번 선언해주어야 함  
+   
+### ORM 모델 클래스 정의  
+
+```python
+from sqlalchemy import Column, Integer, String, DateTime, Float
+from .database import Base
+
+class Keyword(Base):
+    __tablename__ = "keywords"
+
+    id = Column(Integer, primary_key=True, index=True)
+    keyword = Column(String, index=True)
+    score = Column(Float)
+    news_id = Column(Integer, index=True)
+    created_at = Column(DateTime) 
+```  
+
