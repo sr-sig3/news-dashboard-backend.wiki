@@ -1,5 +1,5 @@
-FastAPI를 공부했다면 꼭 알아야할 내용들을 정리했다.  
-자료는 "FastAPI로 배우는 백엔드 프로그래밍 with 클린 아키텍처" 책과 인터넷 검색, gpt4을 참고했다. 
+FastAPI를 공부했다면 꼭 알아야할 내용들을 정리.  
+자료는 "FastAPI로 배우는 백엔드 프로그래밍 with 클린 아키텍처" 책과 인터넷 검색, gpt4을 참고.
 
 # 1. FastAPI 란?
 파이썬 기반의 오픈소스 웹 프레임워크
@@ -135,14 +135,26 @@ class Item(BaseModel):
 ## 5.1 ORM 이란
 : 어플리케이션과 데이터베이스 연결 시,  
 SQL 언어가 아닌 어플리케이션 개발 언어로 데이터베이스에 접근할 수 있게 해주는 도구   
--> 생산성 향상 및 특정 데이터베이스에 종속되지 않음  
+
+=> "따로 SQL문을 작성할 필요없이 객체를 통해 간접적으로 데이터베이스를 조작"   
+=> "DB 종류에 종속되지 않음"  
+
+- SQL query  
+```
+INSERT INTO TABLE(COL1,COL2) VALUES(VAL1, VAL2);
+```
+
+- ORM  
+```
+user = User(name='kim', nickname='kimm')
+db.session.add(user)
+```
 
 ### Python ORM 종류  
 : SQLAlchemy, Django ORM 등  
 
-## 5.2 SQLAlchemy 사용방법
+## 5.2 SQLAlchemy 사용법
 
-### DB 연결
 ```py
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
@@ -159,4 +171,8 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
 ```
-- create_engine(): DB 연결 함수  
+- create_engine(): DB 연결 함수
+- sessionmaker(): 데이터 저장 및 관리를 위한 세션 생성 
+- declarative_base(): 매핑 선언
+  - 선언형 클래스를 정의하기 위한 기본 클래스 생성 
+  - 기본 클래스는 메타클래스를 얻는데 적합한 Table 객체 생성하고 클래스 내에 선언된 정보와 하위 클래스로부터 제공된 정보를 기반으로 적절한 매퍼 생성        
