@@ -132,10 +132,31 @@ class Item(BaseModel):
 # 5. CRUD 구현  
 
 # 6. ORM(객체-관계 매핑) - SQLAlchemy
+## 5.1 ORM 이란
 : 어플리케이션과 데이터베이스 연결 시,  
 SQL 언어가 아닌 어플리케이션 개발 언어로 데이터베이스에 접근할 수 있게 해주는 도구   
+-> 생산성 향상 및 특정 데이터베이스에 종속되지 않음  
 
-Python ORM 종류  
+### Python ORM 종류  
 : SQLAlchemy, Django ORM 등  
 
+## 5.2 SQLAlchemy 사용방법
 
+### DB 연결
+```py
+from sqlalchemy import create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/news_db")
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+Base = declarative_base()
+```
+- create_engine(): DB 연결 함수  
