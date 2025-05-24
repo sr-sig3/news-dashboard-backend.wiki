@@ -131,5 +131,11 @@ class Item(BaseModel):
 
 # 5. CRUD 구현  
 
-# 6. ORM(객체-관계 매핑) - sqlalchemy
+# 6. ORM(객체-관계 매핑) - SQLAlchemy
+: 어플리케이션과 데이터베이스 연결 시,  
+SQL 언어가 아닌 어플리케이션 개발 언어로 데이터베이스에 접근할 수 있게 해주는 도구   
+
+Python ORM 종류  
+: SQLAlchemy, Django ORM 등  
+
 
