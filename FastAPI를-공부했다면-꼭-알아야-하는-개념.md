@@ -1,4 +1,4 @@
-FastAPI를 공부했다면 꼭 알아야할 내용들을 정리하려고 한다.  
+FastAPI를 공부했다면 꼭 알아야할 내용들을 정리했다.  
 자료는 "FastAPI로 배우는 백엔드 프로그래밍 with 클린 아키텍처" 책과 인터넷 검색, gpt4을 참고했다. 
 
 # 1. FastAPI 란?
@@ -130,4 +130,6 @@ class Item(BaseModel):
 ```
 
 # 5. CRUD 구현  
+
+# 6. ORM(객체-관계 매핑) - sqlalchemy
 
