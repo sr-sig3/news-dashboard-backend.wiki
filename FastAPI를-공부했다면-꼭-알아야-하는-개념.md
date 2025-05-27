@@ -179,7 +179,33 @@ Base = declarative_base()
   - ORM 클래스 정의를 위한 기반 클래스 생성 -> ORM 모델 정의의 시작점으로 필수적으로 한번 선언해주어야 함  
   - metadata 관리 -> ```Base.metadata```는 테이블이나 컬럼 정보 접근 가능, ```Base.metadata.create_all(engine)```으로 테이블을 DB에 자동 생성  
   - 모든 서브 클래스(ex. Keyword)의 매핑 정보 기록   
-ex)  
+ex  
+```python
+from sqlalchemy import Column, Integer, String, create_engine
+from sqlalchemy.ext.declarative import declarative_base
+
+Base = declarative_base()
+
+class User(Base):
+    __tablename__ = 'user'
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+
+class Post(Base):
+    __tablename__ = 'post'
+    id = Column(Integer, primary_key=True)
+    title = Column(String)
+
+# 이 시점에서 metadata에 2개의 테이블 정의가 들어가 있음
+print(Base.metadata.tables.keys())  
+# 출력: dict_keys(['user', 'post'])
+
+# 특정 테이블 구조 확인
+print(Base.metadata.tables['user'].columns.keys())
+# 출력: ['id', 'name']
+
+```
+
 ```python
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.ext.declarative import declarative_base
