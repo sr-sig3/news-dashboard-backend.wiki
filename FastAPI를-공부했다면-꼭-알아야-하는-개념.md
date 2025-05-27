@@ -227,6 +227,7 @@ Base.metadata.create_all(engine)
 
 ### ORM 모델 클래스 정의  
 
+models.py
 ```python
 from sqlalchemy import Column, Integer, String, DateTime, Float
 from .database import Base
@@ -243,6 +244,7 @@ class Keyword(Base):
 - primary_key 지정
 - index=True : 인덱스 생성(검색 성능 높임)
  
+
 ```python
 @app.get("/keywords/search/{keyword_text}", response_model=List[schemas.Keyword])
 def search_keywords(keyword_text: str, db: Session = Depends(get_db)):
@@ -250,4 +252,29 @@ def search_keywords(keyword_text: str, db: Session = Depends(get_db)):
         models.Keyword.keyword.ilike(f"%{keyword_text}%")
     ).all()
     return keywords
+```
+
+database.py
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/news_db")
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+Base = declarative_base()
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close() 
 ```
