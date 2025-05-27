@@ -164,6 +164,9 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
 ```
 - 경로 매개변수 : URL 안에 포함됨 "users/{user_id}" ex. /users/10  
 - 쿼리 매개변수 : ?key=value 형태로 URL 뒤에 붙음. ex. /users?limit=10
+- Depends(get_db) : 의존성 주입  
+  - 함수의 파라미터로 사용시 해당 함수 실행 후 자동으로 결과 주입  
+  - 이외에 여러 사례는 다음 주제로 정리
 
 # 6. ORM(객체-관계 매핑) - SQLAlchemy
 ## 5.1 ORM 이란
@@ -258,6 +261,7 @@ engine = create_engine('postgresql://postgres:postgres@localhost:5432/news_db')
 Base.metadata.create_all(engine)
 
 ```
+
 
 ### ORM 모델 클래스 정의  
 
