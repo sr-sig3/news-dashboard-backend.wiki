@@ -243,4 +243,11 @@ class Keyword(Base):
 - primary_key 지정
 - index=True : 인덱스 생성(검색 성능 높임)
  
-
+```python
+@app.get("/keywords/search/{keyword_text}", response_model=List[schemas.Keyword])
+def search_keywords(keyword_text: str, db: Session = Depends(get_db)):
+    keywords = db.query(models.Keyword).filter(
+        models.Keyword.keyword.ilike(f"%{keyword_text}%")
+    ).all()
+    return keywords
+```
