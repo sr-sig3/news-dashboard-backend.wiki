@@ -239,5 +239,8 @@ class Keyword(Base):
     score = Column(Float)
     news_id = Column(Integer, index=True)
     created_at = Column(DateTime) 
-```  
+``` 
+- primary_key 지정
+- index=True : 인덱스 생성(검색 성능 높임)
+ 
 
