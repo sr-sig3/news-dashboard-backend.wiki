@@ -129,7 +129,41 @@ class Item(BaseModel):
     store: str | None = Field(None, max_length=100)  # Field(None)은 선택 필드 
 ```
 
-# 5. CRUD 구현  
+# 5. 라우터 정의  
+  
+```python
+@app.post("/users/", response_model=schemas.UserOut)
+def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
+    return crud.create_user(db, user)
+
+@app.get("/users/", response_model=list[schemas.UserOut])
+def read_users(skip: int = 0, limit: int = 10, db: Session = Depends(get_db)):
+    return crud.get_users(db, skip=skip, limit=limit)
+
+@app.get("/users/{user_id}", response_model=schemas.UserOut)
+def read_user(user_id: int, db: Session = Depends(get_db)):
+    db_user = crud.get_user(db, user_id)
+    if not db_user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return db_user
+
+@app.put("/users/{user_id}", response_model=schemas.UserOut)
+def update_user(user_id: int, user: schemas.UserUpdate, db: Session = Depends(get_db)):
+    updated = crud.update_user(db, user_id, user)
+    if not updated:
+        raise HTTPException(status_code=404, detail="User not found")
+    return updated
+
+@app.delete("/users/{user_id}", response_model=schemas.UserOut)
+def delete_user(user_id: int, db: Session = Depends(get_db)):
+    deleted = crud.delete_user(db, user_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="User not found")
+    return deleted
+
+```
+- 경로 매개변수 : URL 안에 포함됨 "users/{user_id}" ex. /users/10  
+- 쿼리 매개변수 : ?key=value 형태로 URL 뒤에 붙음. ex. /users?limit=10
 
 # 6. ORM(객체-관계 매핑) - SQLAlchemy
 ## 5.1 ORM 이란
