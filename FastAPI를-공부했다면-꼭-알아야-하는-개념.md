@@ -177,7 +177,28 @@ Base = declarative_base()
 - sessionmaker(): 데이터 저장 및 관리를 위한 세션 생성 
 - declarative_base(): 매핑 선언
   - ORM 클래스 정의를 위한 기반 클래스 생성 -> ORM 모델 정의의 시작점으로 필수적으로 한번 선언해주어야 함  
-   
+  - metadata 관리 -> ```Base.metadata```는 테이블이나 컬럼 정보 접근 가능, ```Base.metadata.create_all(engine)```으로 테이블을 DB에 자동 생성  
+  - 모든 서브 클래스(ex. Keyword)의 매핑 정보 기록   
+ex)  
+```python
+from sqlalchemy import Column, Integer, String, create_engine
+from sqlalchemy.ext.declarative import declarative_base
+
+Base = declarative_base()
+
+class User(Base):
+    __tablename__ = 'user'
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    nickname = Column(String)
+
+engine = create_engine('postgresql://postgres:postgres@localhost:5432/news_db')
+
+# create DB tables
+Base.metadata.create_all(engine)
+
+```
+
 ### ORM 모델 클래스 정의  
 
 ```python
