@@ -63,7 +63,7 @@ ex. 웹사이트 로그인해서 특정 웹 페이지 접근
    
 <동작 방식>  
 ![image](https://github.com/user-attachments/assets/1eb119ac-a25e-4d5b-9e3a-48ea936cc003)
-- 사용자가 있는지 확인하는 과정 외에 DB 접근 안 함  
+- 로그인할 때 한번만 사용자가 있는지 확인하고 이후에 DB 접근 안 함  
 
 <특징>  
 - Stateless : 서버가 상태 저장하지 않음  
