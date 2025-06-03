@@ -48,7 +48,19 @@ ex. 웹사이트 로그인해서 특정 웹 페이지 접근
 ### Token  
 - 서버에 부하가 생기는 세션 방식을 보완하기 위함  
 - 로그인 시 서버가 암호화된 토큰을 발급하고 이를 클라이언트가 저장하여 요청마다 포함하여 보냄  
-- JWT(JSON Web Token)이 널리 사용됨  
+- JWT(JSON Web Token)이 널리 사용됨(JSON 형태)    
+
+<JWT 구조>  
+- "편지"라고 생각하기  
+![image](https://github.com/user-attachments/assets/f8a1b55a-9d1e-4918-9eba-e1b6cda56372)
+- 구조 : header.payload.signature로 구성  
+- signature(서명)  
+  - 서버 측에서 secret key를 가지고 있음  
+  - 서버에서는 payload와 secret key를 사용하여 signature(서명) 만듦  
+  - 클라이언트에서 보낸 JWT에서 아래 둘 비교하여 진위 판별    
+    - JWT의 signature  
+    - JWT의 payload와 서버측의 secret key로 만든 서명     
+
 
 <특징>  
 - Stateless : 서버가 상태 저장하지 않음  
