@@ -28,6 +28,8 @@ ex. 웹사이트 로그인해서 특정 웹 페이지 접근
 - Session  
   - 서버 측에서 관리하며 로그인한 사용자를 식별하기 위한 기술  
   - 사용자가 로그인하면 서버 측에 인증 정보(ID, PW)와 session ID 저장  
+    - 브라우저 마다 별도의 session ID 생성  
+    - 세션 만료 시간 지나면 다시 session ID 생성  
 
 <동작 방식> 
 ![image](https://github.com/user-attachments/assets/dd4b959e-eed5-4d71-9812-c51a8f94414a)
@@ -40,6 +42,8 @@ ex. 웹사이트 로그인해서 특정 웹 페이지 접근
 <특징>  
 - 보안 Good(정보는 모두 서버에)     
 - 별도 DB에 저장하기 때문에 사용자가 늘어나면 서버에 부하  
+  - 매번 DB 확인해야함  
+  - 사용자가 새로운 장치로 접속할때마다 session ID 늘어남  
 
 ### 2) Token  
 - 서버에 부하가 생기는 세션 방식을 보완하기 위함  
@@ -58,11 +62,14 @@ ex. 웹사이트 로그인해서 특정 웹 페이지 접근
     - JWT의 payload와 서버측의 secret key로 만든 서명  
    
 <동작 방식>  
+![image](https://github.com/user-attachments/assets/1eb119ac-a25e-4d5b-9e3a-48ea936cc003)
+- 사용자가 있는지 확인하는 과정 외에 DB 접근 안 함  
 
 <특징>  
 - Stateless : 서버가 상태 저장하지 않음  
 - 보안 취약 : 토큰 탈취 시 위험  
-  - 만료 시간 및 서명으로 위변조조 방지  
+  - 한번 발급된 JWT는 만료 시간전까지 무조건 유효  
+  - 만료 시간 및 서명으로 위변조 방지  
 
 
  
