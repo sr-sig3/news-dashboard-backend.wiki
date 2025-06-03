@@ -17,10 +17,16 @@ ex. 웹사이트 로그인해서 특정 웹 페이지 접근
 
 - Cookie  
   - 클라이언트의 "브라우저"에 저장되는 데이터  
-  - 서버에 요청시 자동으로 서버로 전송됨  
-![image](https://github.com/user-attachments/assets/66b353cb-b21f-4171-9f99-928fc9bbdca1)
   - 사용자의 인증 정보나 session ID 저장  
-  - 사용 예시) 로그인 시 ID, PW 저장하기 or 자동 입력
+![image](https://github.com/user-attachments/assets/66b353cb-b21f-4171-9f99-928fc9bbdca1)
+![image](https://github.com/user-attachments/assets/0a2b01d6-9dcf-4747-8b9c-a26af74c1002)  
+  <동작 방식>  
+  - 클라이언트 -> 서버 : 요청 
+  - 서버 -> 클라이언트 : 서버가 쿠키 생성해서 응답 
+  - 클라이언트 -> 서버 : 쿠키와 함께 서버에 전송  
+
+  <사용 예시>  
+  - 로그인 시 ID, PW 저장하기 or 자동 입력
 
 - Session  
   - 서버측에서 관리하며 로그인한 사용자를 식별하기 위한 기술  
